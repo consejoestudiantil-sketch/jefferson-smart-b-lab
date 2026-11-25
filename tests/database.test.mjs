@@ -4,6 +4,7 @@ import { mkdtemp, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import { tracks, trackTitle, november } from "../src/lib/november.ts";
 import EmbeddedPostgres from "embedded-postgres";
 
 test("Postgres garantiza cupo, máximo por persona y acceso privado", async () => {
@@ -28,6 +29,18 @@ test("Postgres garantiza cupo, máximo por persona y acceso privado", async () =
       create table auth.users (id uuid primary key);
     `);
     await left.query(await readFile(new URL("../supabase/migrations/202611180001_registration.sql", import.meta.url), "utf8"));
+    await left.query(await readFile(new URL("../supabase/migrations/202611250001_grade_program.sql", import.meta.url), "utf8"));
+    const program = await left.query("select * from bootcamps where required_grade is not null order by id");
+    assert.equal(program.rowCount, tracks.length);
+    for (const [index, row] of program.rows.entries()) {
+      const track = tracks[index];
+      assert.deepEqual([row.id, row.required_grade, row.title, row.description, row.location],
+        [track.id, track.grade, trackTitle(track), track.partner, track.location]);
+      assert.equal(+row.starts_at, Date.parse(november.start));
+      assert.equal(+row.closes_at, Date.parse(november.end));
+      assert.equal(row.capacity, null);
+      assert.ok(row.published && row.registration_enabled && !row.is_example);
+    }
     const [alice, bob, outside, camp, campTwo, campThree] = Array.from({ length: 6 }, () => randomUUID());
     for (const [id, email] of [[alice,"a@jefferson.edu.co"], [bob,"b@jefferson.edu.co"], [outside,"c@outside.example"]]) {
       await left.query("insert into auth.users values ($1)", [id]);
@@ -58,6 +71,17 @@ test("Postgres garantiza cupo, máximo por persona y acceso privado", async () =
     const dates = await left.query("select spots from list_bootcamps() where id = $1", [camp]);
     assert.equal(dates.rows[0].spots, "0");
 
+    // Keep eligibility tests independent of the calendar date of the run.
+    await left.query("update bootcamps set closes_at = now() + interval '1 day' where required_grade is not null");
+    const tenth = tracks.find(track => track.grade === "10°");
+    assert.equal(await change(left, remaining, tenth.id), "wrong_grade");
+    await left.query("update profiles set grade = '10°' where id = $1", [remaining]);
+    assert.equal(await change(left, remaining, tenth.id), "enrolled");
+    await assert.rejects(left.query("update profiles set grade = '11°' where id = $1", [remaining]),
+      { message: "enrolled_grade_conflict" });
+    assert.equal(await change(left, remaining, tracks[0].id, tenth.id), "wrong_grade");
+    assert.equal(await change(left, remaining, null, tenth.id), "cancelled");
+    await left.query("update profiles set grade = '11°' where id = $1", [remaining]);
     for (const role of ["anon", "authenticated"]) {
       await left.query(`set role ${role}`);
       for (const table of ["profiles","enrollments","site_sessions"]) {

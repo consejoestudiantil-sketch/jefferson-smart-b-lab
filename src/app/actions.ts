@@ -28,6 +28,7 @@ export async function saveProfile(form: FormData) {
   const result = await db().from("profiles").update({
     name: name.trim(), grade, consent_at: profile.consent_at ?? new Date().toISOString(),
   }).eq("id", profile.id);
+  if (result.error?.message === "enrolled_grade_conflict") accountState("enrolled_grade_conflict", next);
   if (result.error) accountState("service", next);
   if (next === "/mi-cuenta") accountState("saved");
   redirect(next);

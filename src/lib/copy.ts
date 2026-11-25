@@ -45,6 +45,8 @@ export const copy = {
   privacySummary: "El Colegio Jefferson usará los datos de registro para identificar a quienes se inscriben y gestionar su participación en los bootcamps. Solo los administradores autorizados pueden consultar la lista de inscritos.",
   privacyRights: "Puedes consultar, corregir o solicitar la supresión de tus datos y retirar tu autorización. También puedes eliminar tu cuenta desde Mi cuenta. Para consultas sobre el tratamiento de datos, escribe al correo del proyecto.",
   states: {
+    wrong_grade: "Esta jornada corresponde a otro grado. Consulta el bootcamp de tu grado.",
+    enrolled_grade_conflict: "Para corregir tu grado, cancela primero la inscripción activa a la jornada de tu grado anterior.",
     configuracion: "El ingreso con Google aún está pendiente de configuración.",
     ingreso: "No pudimos completar el ingreso. Intenta nuevamente desde el navegador.",
     dominio: "Usa una cuenta institucional autorizada con correo verificado.",

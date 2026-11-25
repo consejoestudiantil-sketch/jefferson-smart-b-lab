@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import localFont from "next/font/local";
 import { copy, sections } from "@/lib/copy";
+import { Icon } from "./visuals";
 import "./globals.css";
 
 const montserrat = localFont({
@@ -14,6 +15,7 @@ const montserrat = localFont({
 export const metadata: Metadata = {
   title: { default: copy.name, template: `%s | ${copy.name}` },
   description: copy.concept,
+  openGraph: { title: copy.name, description: copy.concept, locale: "es_CO", images: ["/compartir.png"] },
   metadataBase: process.env.APP_URL ? new URL(process.env.APP_URL) : undefined,
 };
 
@@ -25,8 +27,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="site-header">
           <div className="shell top">
             <Link className="wordmark" href="/">{copy.name}</Link>
-            <Link className="account-link" href="/mi-cuenta">{copy.account}</Link>
+            <div className="nav-actions"><Link className="account-link" href="/mi-cuenta"><Icon name="user"/>{copy.account}</Link>
+              <Link className="nav-cta" href="/bootcamps">Inscripción <Icon name="arrow"/></Link></div>
           </div>
+          <details className="mobile-nav shell"><summary>Secciones</summary><nav aria-label={copy.menu}>{sections.map(([label,path]) => <Link key={path} href={path}>{label}</Link>)}</nav></details>
           <nav className="shell nav" aria-label={copy.menu}>
             {sections.map(([label, path]) => <Link key={path} href={path}>{label}</Link>)}
           </nav>

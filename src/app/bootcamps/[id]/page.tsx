@@ -3,7 +3,10 @@ import { notFound } from "next/navigation";
 import { copy } from "@/lib/copy";
 import { canChangeEnrollment, listBootcamps, enrollments, formatDate } from "@/lib/bootcamps";
 import { currentProfile } from "@/lib/session";
-import { db, checked } from "@/lib/db";
+import { tracks, gradeLabel } from "@/lib/november";
+import { TrackSchedule, DateBand } from "@/app/program";
+import { Orbits } from "@/app/visuals";
+import { db, checked, configured } from "@/lib/db";
 import { uuid } from "@/lib/paths";
 import { Status } from "@/app/status";
 import { changeEnrollment } from "@/app/actions";
@@ -32,15 +35,26 @@ export default async function Bootcamp({ params, searchParams }: Props) {
   const requiresSwap = active.length >= limit;
   const eligible = active.filter(item => canChangeEnrollment(item.bootcamps));
 
-  return (
-    <section className="shell content stack">
-      <Link className="body-link" href="/bootcamps">{copy.bootcamps}</Link>
+  const track = tracks.find(item => item.id === id);
+  return <>
+    <header className="band"><Orbits/><div className="shell band-content stack">
+      <Link className="back" href="/bootcamps">← Todos los bootcamps</Link>
       <h1>{camp.title}</h1>
-      {camp.description && <p>{camp.description}</p>}
-      <p>{camp.starts_at ? formatDate(camp.starts_at) : copy.noDate} · {camp.location ?? copy.noLocation}</p>
+      {track ? <DateBand/> : <p>{camp.starts_at ? formatDate(camp.starts_at) : copy.noDate}</p>}
+    </div></header>
+    <div className="shell content detail-grid">
+    <div className="stack"><h2>{camp.description ?? camp.title}</h2>
+      <p>{camp.location ?? copy.noLocation}</p>
+      {track && <TrackSchedule track={track}/>}
+    </div>
+    <section className="stack signup-box"><p className="eyebrow">Mi inscripción</p>
+      <h2>{track ? `Jornada de ${gradeLabel(track.grade)}` : camp.title}</h2>
+      <p>{track ? "Tu registro incluye el programa de tu grado." : copy.googleHint}</p>
       {camp.spots !== null && <p>{copy.spots(camp.spots)}</p>}
       <Status state={state} />
       {alreadyEnrolled ? <Link className="button secondary" href="/mi-cuenta">{copy.states.enrolled} {copy.account}</Link>
+        : !configured() ? <p className="note">Puedes consultar el programa. El registro estará disponible cuando el colegio conecte el servicio de inscripción.</p>
+        : track && profile?.grade && profile.grade !== track.grade ? <p className="notice">{copy.states.wrong_grade} <Link className="body-link" href="/bootcamps">{copy.bootcamps}</Link></p>
         : !camp.registration_enabled || !camp.registration_open || camp.spots === 0
           ? <button className="button" disabled>{!camp.registration_enabled ? copy.infoOnly : camp.spots === 0 ? copy.full : copy.signUpClosed}</button>
           : !profile
@@ -58,6 +72,6 @@ export default async function Bootcamp({ params, searchParams }: Props) {
                   </label>}
                   <button className="button" disabled={requiresSwap && !eligible.length}>{requiresSwap ? copy.change : copy.enroll}</button>
                 </form>}
-    </section>
-  );
+    </section></div>
+  </>;
 }

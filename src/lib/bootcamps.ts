@@ -1,6 +1,8 @@
 import "server-only";
 import { checked, configured, db } from "./db";
 
+import { november, tracks, trackTitle } from "./november";
+
 export type Bootcamp = {
   id: string;
   title: string;
@@ -17,7 +19,10 @@ export function showExamples() {
 }
 
 export async function listBootcamps(): Promise<Bootcamp[]> {
-  if (!configured()) return [];
+  if (!configured()) return tracks.map(track => ({
+    id: track.id, title: trackTitle(track), description: track.partner, starts_at: november.start,
+    location: track.location, registration_enabled: true, registration_open: false, spots: null,
+  }));
   return checked(await db().rpc("list_bootcamps", {
     include_examples: showExamples(),
   }));
