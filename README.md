@@ -13,7 +13,7 @@ La Fase 1 cubre ingreso con Google, perfil, lista de bootcamps e inscripción. E
 
 1. En [Supabase](https://supabase.com/dashboard), crea un proyecto dedicado de pruebas. Guarda su contraseña de base de datos en un gestor de contraseñas.
 2. En **Authentication → Sign In / Providers**, desactiva **Allow new users to sign up**, los ingresos anónimos y los proveedores públicos. El sitio verifica Google y crea usuarios mediante la API administrativa de Supabase Auth. La cuenta de Supabase Auth sostiene la identidad y la eliminación de datos. El sitio usa sesiones revocables propias, guardadas en Postgres.
-3. En **SQL Editor**, abre una consulta nueva y ejecuta el contenido de `supabase/migrations/202611180001_registration.sql` una sola vez para una base nueva. En otra consulta ejecuta después `supabase/migrations/202611250001_grade_program.sql`. En un proyecto que ya tiene la primera migración, ejecuta solo la segunda.
+3. En **SQL Editor**, abre una consulta nueva y ejecuta el contenido de `supabase/migrations/202611180001_registration.sql` una sola vez para una base nueva. En otra consulta ejecuta después `supabase/migrations/202611250001_grade_program.sql`. Por último ejecuta `supabase/migrations/202611250002_noveno_salones.sql` para asignar 9A y 9B. Si el proyecto ya tiene migraciones aplicadas, ejecuta solo las pendientes, en ese orden.
 4. Copia la URL del proyecto a `SUPABASE_URL` y la **Secret key** de **Settings → API Keys** a `SUPABASE_SECRET_KEY`. Nunca uses un prefijo `NEXT_PUBLIC_` para la clave secreta.
 5. Si vas a probar con ejemplos en ese proyecto, activa `SHOW_EXAMPLES=true` en `.env.local`. Ejecuta `npm run examples:add` para crear dos talleres ficticios abiertos. Ejecuta `npm run examples:remove` para borrar los talleres marcados y sus inscripciones de prueba. La compilación de producción siempre oculta estos talleres.
 
@@ -37,6 +37,6 @@ En el entorno de pruebas usa una cuenta institucional autorizada y comprueba el 
 
 ## Vercel
 
-Una vez aprobadas las fases, importa el repositorio en Vercel como proyecto Next.js. En **Settings → Environment Variables**, replica los nombres de `.env.example` con los valores del entorno correspondiente. Configura `APP_URL` con la URL HTTPS elegida y agrega ese origen con `/auth/callback` al cliente de Google. Ejecuta ambas migraciones en orden en el proyecto productivo de Supabase y usa credenciales separadas de las de prueba.
+Una vez aprobadas las fases, importa el repositorio en Vercel como proyecto Next.js. En **Settings → Environment Variables**, replica los nombres de `.env.example` con los valores del entorno correspondiente. Configura `APP_URL` con la URL HTTPS elegida y agrega ese origen con `/auth/callback` al cliente de Google. Ejecuta las migraciones pendientes en orden en el proyecto productivo de Supabase y usa credenciales separadas de las de prueba.
 
 Vercel aplica restricciones de uso personal o no comercial al plan Hobby. Confirma con Vercel si el sitio oficial institucional es elegible antes de depender del plan gratis. [Condiciones de Vercel Hobby](https://vercel.com/legal/terms) · [Guía de uso de Vercel](https://vercel.com/docs/limits/fair-use-guidelines)

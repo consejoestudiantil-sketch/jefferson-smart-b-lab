@@ -19,12 +19,12 @@ export type Track = {
 export const tracks: Track[] = [
   {
     id: "20261130-0000-4000-8000-000000000009", grade: "9°",
-    partner: "For Beyond y Concept Academy", location: null,
+    partner: "For Beyond y Concept Academy", location: "Salones 9A y 9B",
     sessions: [
       { title: "Taller psicotécnico", detail: "For Beyond" },
       { title: "Innovación musical", detail: "Concept Academy" },
     ],
-    note: "La distribución de grupos, los salones y un posible tercer taller de tecnología e innovación están por confirmar.",
+    note: "La distribución de grupos y un posible tercer taller de tecnología e innovación están por confirmar.",
   },
   {
     id: "20261130-0000-4000-8000-000000000010", grade: "10°",

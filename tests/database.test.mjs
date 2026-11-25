@@ -30,6 +30,7 @@ test("Postgres garantiza cupo, máximo por persona y acceso privado", async () =
     `);
     await left.query(await readFile(new URL("../supabase/migrations/202611180001_registration.sql", import.meta.url), "utf8"));
     await left.query(await readFile(new URL("../supabase/migrations/202611250001_grade_program.sql", import.meta.url), "utf8"));
+    await left.query(await readFile(new URL("../supabase/migrations/202611250002_noveno_salones.sql", import.meta.url), "utf8"));
     const program = await left.query("select * from bootcamps where required_grade is not null order by id");
     assert.equal(program.rowCount, tracks.length);
     for (const [index, row] of program.rows.entries()) {

@@ -19,4 +19,4 @@ Sitio oficial del Colegio Jefferson, Cali, Colombia. Mantener el guion de Smart 
 
 ## Actualización del 25 de noviembre
 
-La logística en docs/logistica-30-noviembre.md actualiza los aliados y el programa del primer bootcamp. Los datos para mostrar están en src/lib/november.ts y las cuatro jornadas se cargan con la segunda migración. Las pruebas contrastan las filas de Postgres con ese programa. La guía de publicación está en docs/publicar-smart-b-lab.pdf.
+La logística en docs/logistica-30-noviembre.md actualiza los aliados y el programa del primer bootcamp. Los datos para mostrar están en src/lib/november.ts y las cuatro jornadas se cargan con la segunda migración. La tercera asigna los salones 9A y 9B a noveno. Las pruebas contrastan las filas de Postgres con ese programa. La guía de publicación está en docs/publicar-smart-b-lab.pdf.
