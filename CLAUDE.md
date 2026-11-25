@@ -16,3 +16,7 @@ Sitio oficial del Colegio Jefferson, Cali, Colombia. Mantener el guion de Smart 
 - `npm run lint`, `npm run typecheck`, `npm test` y `npm run build` verifican cada fase.
 - `npm run examples:add` y `npm run examples:remove` administran ejemplos en el proyecto de pruebas.
 - Para configurar y desplegar en Vercel, seguir el README.
+
+## Actualización del 25 de noviembre
+
+La logística en docs/logistica-30-noviembre.md actualiza los aliados y el programa del primer bootcamp. Los datos para mostrar están en src/lib/november.ts y las cuatro jornadas se cargan con la segunda migración. Las pruebas contrastan las filas de Postgres con ese programa. La guía de publicación está en docs/publicar-smart-b-lab.pdf.
